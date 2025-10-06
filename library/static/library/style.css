@@ -1,0 +1,55 @@
+.story-card {
+    width: 250px;
+    height: 450px;
+    background: #fff8dc;
+    border: 3px solid #ffd700; /* жовта рамка */
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+
+.story-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.story-card img {
+    width: 100%;
+    height: 60%;
+    object-fit: cover;
+    border-bottom: 2px solid #ffd700;
+}
+
+.story-card .content {
+    padding: 10px;
+    text-align: center;
+}
+
+.story-card .title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #005BBB;
+    margin-bottom: 5px;
+}
+
+.story-card .author {
+    font-size: 0.9rem;
+    color: #E63946;
+}
+
+.story-card .btn-read {
+    background-color: #005BBB;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+    display: inline-block;
+}
+

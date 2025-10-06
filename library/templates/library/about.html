@@ -1,0 +1,51 @@
+{% extends "library/base.html" %}
+{% load static %}
+{% block title %}Про проект{% endblock %}
+{% block content %}
+<style>
+  .about-hero {
+    background-image: url('https://www.online.ua/static/content/thumbs/415x208/7/1d/qzk6ww---c16x8x50px50p--d23a89810979f155fe32ad4de3d6f1d7.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+  }
+  .anthem {
+    background: rgba(0,0,0,0.5);
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 800px;
+  }
+  .anthem h1 {
+    color: #FFD700; /* жовтий */
+    margin-bottom: 20px;
+  }
+  .anthem p {
+    line-height: 1.6;
+    font-size: 18px;
+    white-space: pre-line;
+  }
+</style>
+
+<div class="about-hero">
+  <div class="anthem">
+    <h1>Державний гімн України</h1>
+    <p>
+Ще не вмерла України і слава, і воля,
+Ще нам, браття молодії, усміхнеться доля.
+Згинуть наші воріженьки, як роса на сонці,
+Запануєм і ми, браття, у своїй сторонці.
+
+Душу й тіло ми положим за нашу свободу,
+І покажем, що ми, браття, козацького роду!
+    </p>
+    <h3>Дипломна робота студента Максим Щур</h3>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDIIZ7Pf3F3m9gfnEJgNVGko9UVL_esZmHfQ&s" alt="ITStep Academy" width="150">
+  </div>
+</div>
+{% endblock %}
+

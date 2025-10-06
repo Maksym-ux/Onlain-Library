@@ -1,0 +1,63 @@
+{% extends "library/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="mb-4 text-center" style="color: #2575fc;">📚 Наша бібліотека</h1>
+
+    <!-- Пошук книг -->
+    <form method="get" class="mb-4">
+        <div class="input-group">
+            <input name="q" value="{{ q }}" class="form-control" placeholder="Пошук за назвою або автору">
+            <button class="btn btn-primary">🔍 Пошук</button>
+        </div>
+    </form>
+
+    <!-- Картки книг -->
+    {% if books %}
+        <div class="row mb-5">
+            {% for book in books %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm book-card">
+                        {% if book.cover_image %}
+                            <img src="{{ book.cover_image.url }}" class="card-img-top" alt="{{ book.title }}">
+                        {% else %}
+                            <img src="{% static 'library/img/default_book.jpg' %}" class="card-img-top" alt="{{ book.title }}">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ book.title }}</h5>
+                            <p class="card-text">Автор: {{ book.author.name }}</p>
+                            {% if book.author.photo %}
+                                <img src="{{ book.author.photo.url }}" class="rounded-circle mb-2" width="50" alt="{{ book.author.name }}">
+                            {% endif %}
+                            <p class="card-text small">{{ book.description|truncatechars:100 }}</p>
+                            <a href="{% url 'book_detail' book.pk %}" class="btn btn-primary w-100">Детальніше</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center">На жаль, книги не знайдено.</p>
+    {% endif %}
+
+    <!-- Блок авторів -->
+    <h2 class="mb-4 text-center" style="color: #6a11cb;">👩‍🏫 Наші автори</h2>
+    <div class="row">
+        {% for author in authors %}
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm author-card text-center p-3">
+                    {% if author.photo %}
+                        <img src="{{ author.photo.url }}" class="rounded-circle mb-2" width="100" alt="{{ author.name }}">
+                    {% else %}
+                        <img src="{% static 'library/img/default_author.jpg' %}" class="rounded-circle mb-2" width="100" alt="{{ author.name }}">
+                    {% endif %}
+                    <h5 class="card-title">{{ author.name }}</h5>
+                    <p class="card-text">{{ author.book_set.count }} книга{{ author.book_set.count|pluralize:"а,и" }}</p>
+                    <a href="{% url 'author_books' author.pk %}" class="btn btn-outline-primary w-100">Переглянути книги</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
